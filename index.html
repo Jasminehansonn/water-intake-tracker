@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Water Intake Tracker</title>
+<style>
+body{font-family:Arial;background:#ecfeff;padding:25px}
+main{max-width:450px;margin:auto;background:white;padding:25px;border-radius:12px;text-align:center}
+input,button{width:100%;padding:12px;margin:9px 0;box-sizing:border-box}
+button{background:#0891b2;color:white;border:0;cursor:pointer}
+.box{background:#cffafe;padding:18px;border-radius:10px;margin:15px 0}
+#amount{font-size:32px;font-weight:bold}
+</style>
+</head>
+<body>
+<main>
+<h1>Water Intake Tracker</h1>
+<label>Daily Goal (ml)</label>
+<input id="goal" type="number" min="1" value="2000">
+<div class="box">
+<div id="amount">0 ml</div>
+<p id="status">Daily progress</p>
+<progress id="bar" value="0" max="2000" style="width:100%"></progress>
+</div>
+<button id="add">Add 250 ml</button>
+<button id="remove">Remove 250 ml</button>
+<button id="reset">Reset Today's Intake</button>
+</main>
+<script>
+const goal=document.getElementById("goal");
+const amount=document.getElementById("amount");
+const status=document.getElementById("status");
+const bar=document.getElementById("bar");
+
+const today=new Date().toLocaleDateString("en-CA");
+let data=JSON.parse(localStorage.getItem("waterIntake")||"null");
+if(!data||data.date!==today)data={date:today,total:0};
+goal.value=localStorage.getItem("waterGoal")||2000;
+
+function render(){
+const g=Number(goal.value);
+amount.textContent=data.total+" ml";
+bar.max=g;
+bar.value=Math.min(data.total,g);
+status.textContent=data.total>=g?
+"Daily goal reached!":"Remaining: "+Math.max(0,g-data.total)+" ml";
+localStorage.setItem("waterIntake",JSON.stringify(data));
+}
+document.getElementById("add").onclick=()=>{
+data.total+=250;
+render();
+};
+document.getElementById("remove").onclick=()=>{
+data.total=Math.max(0,data.total-250);
+render();
+};
+document.getElementById("reset").onclick=()=>{
+data.total=0;
+render();
+};
+goal.onchange=()=>{
+const g=Number(goal.value);
+if(!Number.isFinite(g)||g<1){
+goal.value=2000;
+return;
+}
+localStorage.setItem("waterGoal",g);
+render();
+};
+render();
+</script>
+</main>
+</body>
+</html>
