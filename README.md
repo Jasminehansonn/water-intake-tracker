@@ -1,1 +1,12 @@
-# water-intake-tracker
+# Water Intake Tracker
+
+A simple tool for monitoring daily water intake.
+
+## Features
+- Record water consumption
+- Add drinking amounts
+- Track daily intake
+- View water records
+
+## Purpose
+To help users monitor their hydration habits.
