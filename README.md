@@ -12,3 +12,5 @@ A simple tool for monitoring daily water intake.
 To help users monitor their hydration habits.
 ## Usage
 Add your water intake throughout the day to monitor daily consumption.
+## Project Goals
+Make numerical base conversions easy to understand.
