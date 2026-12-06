@@ -14,3 +14,6 @@ To help users monitor their hydration habits.
 Add your water intake throughout the day to monitor daily consumption.
 ## Project Goals
 Make numerical base conversions easy to understand.
+## Key Benefits
+- Organized intake records
+- Better hydration awareness
