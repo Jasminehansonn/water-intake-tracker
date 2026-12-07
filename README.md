@@ -17,3 +17,5 @@ Make numerical base conversions easy to understand.
 ## Key Benefits
 - Organized intake records
 - Better hydration awareness
+## Future Improvements
+- Add customizable hydration targets.
