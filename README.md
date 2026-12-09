@@ -19,3 +19,5 @@ Make numerical base conversions easy to understand.
 - Better hydration awareness
 ## Future Improvements
 - Add customizable hydration targets.
+## Usage Tips
+Use consistent measurement units when recording water intake.
