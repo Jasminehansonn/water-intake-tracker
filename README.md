@@ -21,3 +21,5 @@ Make numerical base conversions easy to understand.
 - Add customizable hydration targets.
 ## Usage Tips
 Use consistent measurement units when recording water intake.
+## Maintenance Notes
+Review intake totals and measurement units.
